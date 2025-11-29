@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registration Form</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #4facfe, #00f2fe);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.container {
+    width: 350px;
+    background: #fff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 6px;
+    border: 1px solid #aaa;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    background: #4facfe;
+    border: none;
+    color: white;
+    font-size: 16px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #007bff;
+}
+
+.success {
+    color: green;
+    text-align: center;
+    margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Registration Form</h2>
+
+    <input type="text" id="name" placeholder="Enter Name" required>
+    <input type="email" id="email" placeholder="Enter Email" required>
+    <input type="text" id="phone" placeholder="Enter Phone Number" required>
+    <input type="password" id="password" placeholder="Enter Password" required>
+
+    <button onclick="submitForm()">Register</button>
+
+    <p id="msg" class="success"></p>
+</div>
+
+<script>
+const scriptURL = "https://script.google.com/macros/s/AKfycbw4yRohezLSlZru--ONq4dgiPwX-tWEURibgCm1VMiJWE_lkuvCItEdrdi6WyvmoBJ2/exec";  
+async function submitForm() {
+    const name = document.getElementById("name").value;
+    const email = document.getElementById("email").value;
+    const phone = document.getElementById("phone").value;
+    const password = document.getElementById("password").value;
+
+    if (!name || !email || !phone || !password) {
+        alert("Please fill all fields");
+        return;
+    }
+
+    let data = { name, email, phone, password };
+
+    document.getElementById("msg").innerHTML = "Please wait...";
+
+    fetch(scriptURL, {
+        method: "POST",
+        body: JSON.stringify(data)
+    })
+    .then(res => res.json())
+    .then(response => {
+        document.getElementById("msg").innerHTML = "✔ Registered Successfully!";
+        document.getElementById("name").value = "";
+        document.getElementById("email").value = "";
+        document.getElementById("phone").value = "";
+        document.getElementById("password").value = "";
+    })
+    .catch(err => {
+        document.getElementById("msg").innerHTML = "Error! Try Again.";
+        console.error(err);
+    });
+}
+</script>
+
+</body>
+</html>
